@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mohamed Sabour — Senior Frappe / ERPNext Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:12mm 14mm 11mm}
+:root{--ink:#111827;--muted:#4b5563;--soft:#6b7280;--line:#e5e7eb;--accent:#047857;--accent-bg:#ecfdf5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Noto Sans",Arial,sans-serif;color:var(--ink);font-size:9.3pt;line-height:1.4;background:#fff}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",monospace}
+
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:10px;border-bottom:2px solid var(--accent)}
+h1{font-size:25pt;letter-spacing:-.02em;line-height:1.05;font-weight:700}
+.title{font-size:12pt;color:var(--accent);font-weight:600;margin-top:4px}
+.contact{text-align:right;font-size:8.8pt;color:var(--muted);line-height:1.6}
+.contact b{color:var(--ink);font-weight:500}
+
+section{margin-top:11px}
+h2{font-size:9pt;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.summary{color:#1f2937}
+.summary b{font-weight:600}
+
+.highlights{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}
+.hl{background:var(--accent-bg);border-radius:6px;padding:6px 8px}
+.hl b{display:block;font-size:12.5pt;color:var(--accent);line-height:1.1}
+.hl span{font-size:7.9pt;color:var(--muted);line-height:1.25;display:block}
+
+.skills{display:grid;grid-template-columns:118px 1fr;gap:3px 12px}
+.skills dt{font-weight:600;font-size:9pt}
+.skills dd{color:var(--muted)}
+
+.job{margin-bottom:8px;break-inside:avoid}
+.job-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.job h3{font-size:10.5pt;font-weight:600}
+.job h3 span{font-weight:400;color:var(--muted)}
+.when{font-family:"JetBrains Mono",monospace;font-size:8.3pt;color:var(--soft);white-space:nowrap}
+.ctx{font-size:8.8pt;color:var(--soft);margin:1px 0 4px;font-style:italic}
+ul{padding-left:14px}
+li{margin:1.5px 0;color:#1f2937}
+li::marker{color:var(--accent)}
+li b{font-weight:600}
+.stack{font-size:8.3pt;color:var(--soft);margin-top:3px}
+.stack b{color:var(--muted);font-weight:600}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.item{margin-bottom:5px}
+.item b{font-weight:600}
+.item span{color:var(--muted)}
+.item .yr{float:right;font-family:"JetBrains Mono",monospace;font-size:8.3pt;color:var(--soft)}
+.repo b{font-family:"JetBrains Mono",monospace;font-size:8.6pt;font-weight:500;color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Mohamed Sabour</h1>
+    <div class="title">Senior Frappe / ERPNext Developer</div>
+  </div>
+  <div class="contact">
+    <b>Cairo, Egypt</b> · Open to remote &amp; relocation<br>
+    +20 111 567 4112 · <a href="mailto:mohamedabdo2611@gmail.com">mohamedabdo2611@gmail.com</a><br>
+    <a href="https://github.com/msabour11">github.com/msabour11</a> · <a href="https://www.linkedin.com/in/mohamed-abdelsabour/">linkedin.com/in/mohamed-abdelsabour</a>
+  </div>
+</header>
+
+<section>
+  <h2>Profile</h2>
+  <p class="summary">Senior Frappe &amp; ERPNext developer with <b>3+ years</b> designing, building and running production ERP systems for companies in <b>Saudi Arabia and Egypt</b>. I deliver complete custom Frappe apps end to end, from requirements and data modelling through server-side Python, client scripts, reports, deployment and go-live support, across <b>manufacturing, contracting, HRMS &amp; payroll, currency exchange, automotive and POS</b>. Specialist in <b>KSA compliance (ZATCA Phase 1 &amp; 2)</b>, third-party integrations, and Frappe infrastructure on <b>v13–v16</b>. Upstream contributor to ERPNext core.</p>
+  <div class="highlights">
+    <div class="hl"><b>10+</b><span>custom Frappe apps shipped to production</span></div>
+    <div class="hl"><b>40+</b><span>open Frappe / ERPNext apps on GitHub</span></div>
+    <div class="hl"><b>v13 → v16</b><span>build, upgrade &amp; migrate across versions</span></div>
+    <div class="hl"><b>#43300</b><span>merged into ERPNext v15 hotfix</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Core Expertise</h2>
+  <dl class="skills">
+    <dt>Frappe Framework</dt><dd>Custom apps, DocType &amp; data modelling, controllers &amp; <span class="mono">hooks.py</span> / doc_events, whitelisted REST APIs, background &amp; scheduled jobs, workflows &amp; role permissions, Script/Query reports, Jinja print formats, fixtures &amp; patches, overriding core doctypes, Desk theming (SCSS/JS bundles) and custom web &amp; portal pages</dd>
+    <dt>ERPNext Modules</dt><dd>Accounting, Selling &amp; Buying, Stock, Manufacturing (BOM, work orders, costing), Projects, POS, Frappe HRMS &amp; Payroll</dd>
+    <dt>Integrations</dt><dd>ZATCA e-invoicing (Phase 1 QR, Phase 2 onboarding, signed UBL XML, clearance &amp; reporting), ZKTeco BioTime attendance, external REST APIs &amp; webhooks</dd>
+    <dt>DevOps &amp; Servers</dt><dd>Frappe Bench (multi-version), Docker, Frappe Cloud, AWS EC2, Ubuntu Linux, Nginx, SSL / Let’s Encrypt, Supervisor, Redis, MariaDB; production &amp; staging setups, backups &amp; restores, upgrades and incident troubleshooting</dd>
+    <dt>AI-Assisted Dev</dt><dd>Claude Code and OpenAI Codex in daily development: writing agent skills and project context for Frappe codebases, AI-driven code review, refactoring and debugging</dd>
+    <dt>Languages &amp; Tools</dt><dd>Python, JavaScript, SQL, Jinja, HTML/CSS · Git/GitHub · Django, Odoo · PostgreSQL · Pandas, NumPy</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Professional Experience</h2>
+
+  <div class="job">
+    <div class="job-h"><h3>ERPNext / Frappe Developer <span>· Iban Company · Remote, Saudi Arabia</span></h3><div class="when">Nov 2024 – Present</div></div>
+    <div class="ctx">Delivering ERPNext implementations and custom apps for Saudi clients across automotive, contracting, manufacturing and HR.</div>
+    <ul>
+      <li>Own delivery end to end for multiple client projects: requirements workshops, solution design, custom app development, deployment, go-live and post-launch support.</li>
+      <li><b>Iban Line (automotive):</b> built a custom Frappe app for car showroom management, plus companion vehicle and car-repair management apps.</li>
+      <li><b>Contracting &amp; Customs Clearance:</b> designed an app covering contracting operations, clearance transactions and per-project cost tracking, with retention invoicing for contract billing.</li>
+      <li><b>Branding &amp; UX:</b> built company identity themes for the <b>ERPNext v15 and v16</b> Desk (design tokens, sidebar, form and list layouts, a v16 workspace with top bar and app launcher) and a custom branded <b>login portal</b> for both versions.</li>
+      <li><b>Water manufacturing:</b> implemented ERPNext manufacturing end to end, including multi-level BOMs, work orders, stock movement and product costing.</li>
+      <li><b>HRMS:</b> extended Frappe HRMS with Saudi End-of-Service benefit calculation and automated ZKTeco BioTime fingerprint sync into employee check-ins.</li>
+      <li><b>ZATCA Phase 2:</b> integrated ERPNext with Saudi Arabia’s Fatoora e-invoicing platform: device onboarding, cryptographically signed XML invoices, QR codes, and clearance/reporting APIs.</li>
+      <li>Run production and staging environments on Docker, Frappe Cloud and AWS EC2: Nginx/SSL for custom domains, scheduled site &amp; file backups, version upgrades, app installs and migrations.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-h"><h3>ERPNext Developer <span>· High Solve · Cairo, Egypt</span></h3><div class="when">Sep 2024 – Nov 2024</div></div>
+    <ul>
+      <li>Enhanced the ERPNext <b>Point of Sale</b> module with a reworked UI/UX and new features requested by retail clients.</li>
+      <li>Implemented <b>ZATCA Phase 1</b> compliance in ERPNext, including invoice validation and QR code generation.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-h"><h3>ERPNext Developer <span>· DataSoft · Giza, Egypt</span></h3><div class="when">Nov 2023 – Aug 2024</div></div>
+    <ul>
+      <li>Built a complete <b>currency exchange app for bank tellers</b> on ERPNext, handling currency buying and selling end to end.</li>
+      <li>Designed custom purchase and sales invoice workflows tailored to currency exchange accounting.</li>
+      <li>Integrated ERPNext with external attendance APIs for HRMS.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-h"><h3>Odoo Developer <span>· Freelance · Remote</span></h3><div class="when">Mar 2023 – Jul 2023</div></div>
+    <ul><li>Customized and built Odoo modules to client requirements and improved the performance of existing deployments.</li></ul>
+  </div>
+
+  <div class="job">
+    <div class="job-h"><h3>System Administrator <span>· Military Service · Egypt</span></h3><div class="when">Mar 2022 – Mar 2023</div></div>
+    <ul><li>Managed Windows servers, workstations and networks; resolved system, performance and security issues.</li></ul>
+  </div>
+</section>
+
+<section>
+  <h2>Projects &amp; Open Source</h2>
+  <div class="job" style="margin-bottom:6px">
+    <div class="job-h"><h3>Ijar Care <span>· Rental &amp; maintenance management for the Saudi market</span></h3><div class="when">2026 · Frappe v15</div></div>
+    <ul>
+      <li>Designed and built an ERPNext app for property rental: properties, units, <b>lease contracts with payment schedules</b> and lease renewals, with owners created as customers.</li>
+      <li>Daily scheduler jobs update lease statuses and <b>auto-generate due Sales Invoices</b> with VAT; <span class="mono">doc_events</span> on Sales Invoice and Payment Entry keep each lease’s balance in sync.</li>
+      <li>Maintenance module with work orders, categories and technicians: <b>hourly SLA-breach detection</b> and row-level permissions so technicians see only their own requests.</li>
+      <li>Dashboard page, number cards, charts and rent reports, plus <b>Arabic print formats</b> for leases and work orders, with full Arabic/English support.</li>
+    </ul>
+  </div>
+  <ul style="margin-bottom:6px">
+    <li><b>frappe/erpnext #43300</b> · <i>fix(pos): do not validate customer in POS when submitting an order</i>. Merged and shipped in the official v15 hotfix branch.</li>
+    <li><b>70+ public repositories</b>, 40+ of them Frappe / ERPNext apps. Selected:</li>
+  </ul>
+  <div class="two">
+    <div class="item repo"><b>Teller-ERP-Project</b> <span>· currency exchange on ERPNext</span></div>
+    <div class="item repo"><b>ZK_api</b> <span>· ZKTeco fingerprint integration</span></div>
+    <div class="item repo"><b>realestate</b> <span>· real-estate management</span></div>
+    <div class="item repo"><b>invoicing_retention</b> <span>· retention billing for contracting</span></div>
+    <div class="item repo"><b>vat_report</b> <span>· KSA VAT reporting</span></div>
+    <div class="item repo"><b>car_repair_management</b> <span>· workshop &amp; repair orders</span></div>
+    <div class="item repo"><b>subscription_invoice</b> <span>· back-dated subscription invoicing</span></div>
+    <div class="item repo"><b>Designation_Chart</b> <span>· HRMS designation hierarchy chart</span></div>
+  </div>
+</section>
+
+<section class="two" style="align-items:start">
+  <div>
+    <h2>Education &amp; Certifications</h2>
+    <div class="item"><span class="yr">2021</span><b>B.Sc. Information Systems</b><br><span>Assiut University</span></div>
+    <div class="item"><span class="yr">2023</span><b>Full Stack Web Development (Python)</b><br><span>Information Technology Institute (ITI)</span></div>
+    <div class="item"><span class="yr">2021</span><b>Data Analyst Nanodegree</b><br><span>Udacity</span></div>
+    <div class="item"><span class="yr">2023</span><b>Ubuntu Linux Essentials</b><br><span>MaharaTech</span></div>
+    <div class="item"><b>Programming for Everybody (Python)</b><br><span>Coursera</span></div>
+  </div>
+  <div>
+    <h2>Domains</h2>
+    <p class="item"><span>Manufacturing · Contracting &amp; Projects · Customs Clearance · HR &amp; Payroll · Currency Exchange · Automotive · Retail POS · Real Estate · KSA VAT &amp; e-Invoicing</span></p>
+    <h2 style="margin-top:10px">Languages</h2>
+    <p class="item"><b>Arabic</b> <span>· Native</span><br><b>English</b> <span>· Professional working proficiency</span></p>
+  </div>
+</section>
+
+</body>
+</html>

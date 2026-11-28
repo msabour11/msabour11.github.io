@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Sabour — Senior Frappe / ERPNext Developer</title>
+<meta name="description" content="Mohamed Sabour — Senior Frappe & ERPNext developer building custom apps, ZATCA e-invoicing, HRMS, manufacturing and POS solutions on ERPNext v13–v16, plus Frappe server management, Docker, Frappe Cloud, Nginx/SSL and backups.">
+<meta property="og:title" content="Mohamed Sabour — Senior Frappe / ERPNext Developer">
+<meta property="og:description" content="Senior Frappe developer: custom ERPNext apps, ZATCA e-invoicing, HRMS, manufacturing, rental and POS for KSA and Egypt.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/83145597?v=4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2310b981'/><text x='50%25' y='56%25' font-family='monospace' font-size='30' font-weight='700' fill='%230b0f14' text-anchor='middle' dominant-baseline='middle'>MS</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f4; --bg-2:#eceee8; --surface:#ffffff; --text:#11161c; --muted:#5b6672;
+  --line:#dde1da; --accent:#059669; --accent-2:#0ea5a4; --accent-soft:rgba(5,150,105,.10);
+  --glow:rgba(16,185,129,.18); --term:#0d1117; --term-text:#d1e7dd;
+  --shadow:0 1px 2px rgba(17,22,28,.04),0 8px 24px rgba(17,22,28,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0f14; --bg-2:#10161d; --surface:#121a22; --text:#e6edf3; --muted:#8b98a5;
+    --line:#1f2a35; --accent:#10b981; --accent-2:#2dd4bf; --accent-soft:rgba(16,185,129,.12);
+    --glow:rgba(16,185,129,.22); --term:#070a0e; --term-text:#c9f1df;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0f14; --bg-2:#10161d; --surface:#121a22; --text:#e6edf3; --muted:#8b98a5;
+  --line:#1f2a35; --accent:#10b981; --accent-2:#2dd4bf; --accent-soft:rgba(16,185,129,.12);
+  --glow:rgba(16,185,129,.22); --term:#070a0e; --term-text:#c9f1df;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.6;overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+::selection{background:var(--accent);color:#fff}
+
+/* background grid */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.35;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%)}
+.orb{position:fixed;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);top:-260px;right:-180px;z-index:-1;pointer-events:none;filter:blur(10px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.logo b{color:var(--accent)}
+.links{display:flex;gap:28px;align-items:center;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--text)}
+.icon-btn:hover{border-color:var(--accent)}
+.icon-btn svg{width:17px;height:17px}
+.menu-btn{display:none}
+
+/* hero */
+.hero{padding:88px 0 72px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}70%{box-shadow:0 0 0 10px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:22px 0 20px}
+h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:560px}
+.lead strong{color:var(--text);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:12px;font-weight:500;font-size:15px;border:1px solid var(--line);background:var(--surface);transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#04120c}
+.btn.primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn svg{width:17px;height:17px}
+
+/* terminal */
+.term{background:var(--term);border:1px solid #1f2a35;border-radius:16px;box-shadow:var(--shadow),0 0 60px var(--glow);overflow:hidden;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--term-text)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid #1a232d;background:#0a0e13}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#2a3540}
+.term-bar i:nth-child(1){background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+.term-bar span{margin-left:auto;color:#5b6a78;font-size:12px}
+.term-body{padding:18px 18px 22px;min-height:250px;white-space:pre-wrap;line-height:1.75}
+.term-body .p{color:#10b981}.term-body .c{color:#5b6a78}.term-body .k{color:#7dd3fc}.term-body .o{color:#fbbf24}
+.caret{display:inline-block;width:8px;height:16px;background:#10b981;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.stat{background:var(--surface);padding:26px 24px}
+.stat .n{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.stat .n em{font-style:normal;color:var(--accent)}
+.stat .l{color:var(--muted);font-size:14px;margin-top:8px}
+
+/* versions */
+.versions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:18px;padding:18px 22px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.versions .vl{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);margin-right:auto}
+.vp{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.vp small{font-weight:400;font-size:11px;color:var(--muted)}
+.vp.latest{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.vp.latest small{color:var(--accent)}
+@media (max-width:720px){.versions .vl{width:100%;margin:0}}
+
+/* sections */
+section{padding:96px 0 0}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent);letter-spacing:.04em}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.1;margin:10px 0 14px}
+.sub{color:var(--muted);max-width:620px;font-size:17px}
+.head{margin-bottom:44px}
+
+/* experience timeline */
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--line) 70%)}
+.job{position:relative;padding:0 0 40px}
+.job::before{content:"";position:absolute;left:-30px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.job.past::before{border-color:var(--muted)}
+.job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline}
+.job h3{font-size:21px;letter-spacing:-.01em}
+.job h3 span{color:var(--muted);font-weight:400}
+.when{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted)}
+.where{font-size:14px;color:var(--accent);margin:2px 0 12px}
+.job ul{list-style:none;display:grid;gap:8px}
+.job li{position:relative;padding-left:20px;color:var(--muted)}
+.job li::before{content:"›";position:absolute;left:2px;color:var(--accent);font-weight:700}
+.job li b{color:var(--text);font-weight:500}
+
+/* work cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:var(--shadow)}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),var(--accent-soft),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}
+.card.wide{grid-column:span 2}
+.card.full{grid-column:1/-1}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:18px}
+.ic svg{width:22px;height:22px}
+.card h3{font-size:19px;letter-spacing:-.01em;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:11.5px;padding:4px 9px;border-radius:7px;background:var(--bg-2);color:var(--muted);border:1px solid var(--line)}
+
+/* open source highlight */
+.oss{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pr{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.pr-top{display:flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted)}
+.merged{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#8250df;color:#fff;font-size:12px;font-weight:500}
+.merged svg{width:13px;height:13px}
+.pr h3{font-size:20px;line-height:1.35}
+.pr a.more{color:var(--accent);font-size:14px;margin-top:auto;display:inline-flex;gap:6px;align-items:center}
+.pr a.more:hover{text-decoration:underline}
+
+/* repos */
+.repos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.repo{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);transition:border-color .2s,transform .2s}
+.repo:hover{border-color:var(--accent);transform:translateY(-2px)}
+.repo .name{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px}
+.repo .name svg{width:15px;height:15px;color:var(--muted);flex:none}
+.repo .desc{color:var(--muted);font-size:13.5px;margin-top:6px}
+.repo .lang{font-size:12px;color:var(--muted);margin-top:10px;display:flex;align-items:center;gap:6px}
+.repo .lang i{width:9px;height:9px;border-radius:50%;background:#3572A5}
+.repo .lang i.js{background:#f1e05a}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sk{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.sk h4{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:500;color:var(--accent);margin-bottom:14px;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg)}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ed{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.ed b{font-weight:500;display:block}
+.ed span{color:var(--muted);font-size:14px}
+.ed .yr{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);white-space:nowrap}
+
+/* contact */
+.contact{margin:96px 0 0;padding:64px 48px;border-radius:28px;border:1px solid var(--line);background:
+  radial-gradient(600px circle at 0% 0%,var(--accent-soft),transparent 60%),
+  radial-gradient(500px circle at 100% 100%,var(--accent-soft),transparent 60%),var(--surface);text-align:center}
+.contact h2{font-size:clamp(32px,5vw,56px)}
+.contact .sub{margin:0 auto}
+.contact .cta{justify-content:center}
+footer{padding:40px 0;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .dot,.caret{animation:none}
+}
+
+/* responsive */
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;padding-top:56px}
+  .grid,.repos,.skills{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 16px}
+  .links.open{display:flex}
+  .links a{padding:12px 0;width:100%;border-bottom:1px solid var(--line)}
+  .menu-btn{display:grid}
+  .grid,.repos,.skills,.oss,.edu{grid-template-columns:1fr}
+  .card.wide{grid-column:auto}
+  .contact{padding:44px 20px}
+  section{padding-top:72px}
+  .term{font-size:12px}
+  .stat{padding:20px 16px}.stat .n{font-size:30px}
+}
+</style>
+</head>
+<body>
+<div class="orb"></div>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo"><b>~/</b>msabour</a>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="links" id="links">
+        <a href="#experience">Experience</a>
+        <a href="#work">Work</a>
+        <a href="#opensource">Open Source</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="icon-btn" id="theme" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <span class="badge"><span class="dot"></span>Open to new opportunities</span>
+      <h1>I build ERPNext apps that run <span class="grad">real businesses.</span></h1>
+      <p class="lead">I'm <strong>Mohamed Sabour</strong>, a <strong>Senior Frappe &amp; ERPNext developer</strong> with 3+ years delivering production ERP systems for companies in Saudi Arabia and Egypt. I take projects end to end, from requirements and data modelling to deployment and go-live, across <strong>manufacturing, contracting, HRMS, currency exchange, automotive, rental and POS</strong>. I specialise in <strong>ZATCA e-invoicing</strong> and integrations, contribute to ERPNext core, and run the servers on <strong>versions 13 to 16</strong>.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="m22 6-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+          Get in touch
+        </a>
+        <a class="btn" href="Mohamed_Sabour.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+          Download CV
+        </a>
+        <a class="btn" href="https://github.com/msabour11" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/mohamed-abdelsabour/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <div class="term reveal" aria-label="Terminal animation">
+      <div class="term-bar"><i></i><i></i><i></i><span>frappe-bench — zsh</span></div>
+      <div class="term-body" id="term"></div>
+    </div>
+  </header>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="n"><span data-count="3">0</span><em>+</em></div><div class="l">Years building ERP systems</div></div>
+    <div class="stat"><div class="n"><span data-count="10">0</span><em>+</em></div><div class="l">Custom apps shipped to production</div></div>
+    <div class="stat"><div class="n"><span data-count="40">0</span><em>+</em></div><div class="l">Open Frappe / ERPNext apps on GitHub</div></div>
+    <div class="stat"><div class="n">v<span data-count="15">0</span></div><div class="l">ERPNext core contributor</div></div>
+  </div>
+
+  <div class="versions reveal">
+    <span class="vl">// Frappe &amp; ERPNext versions I work with</span>
+    <span class="vp">v13</span>
+    <span class="vp">v14</span>
+    <span class="vp">v15 <small>core PR</small></span>
+    <span class="vp latest">v16 <small>latest</small></span>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="head reveal">
+      <div class="eyebrow">// 01 — experience</div>
+      <h2>Where I've shipped</h2>
+      <p class="sub">From currency exchange tellers in Giza to car showrooms, contractors and water factories in Saudi Arabia.</p>
+    </div>
+    <div class="timeline">
+      <article class="job reveal">
+        <div class="job-head"><h3>ERPNext / Frappe Developer <span>· Iban Company</span></h3><div class="when">Nov 2024 — Present</div></div>
+        <div class="where">Remote · Saudi Arabia</div>
+        <ul>
+          <li><b>End-to-end delivery</b> for multiple Saudi clients: requirements workshops, solution design, custom app development, deployment, go-live and post-launch support.</li>
+          <li><b>Iban Line</b>: a custom Frappe app for car showroom management, plus companion vehicle and car-repair management apps.</li>
+          <li><b>Contracting &amp; Customs Clearance</b>: contracting operations, clearance transactions and per-project cost tracking, with retention invoicing for contract billing.</li>
+          <li><b>Branding &amp; UX</b>: company identity themes for the ERPNext <b>v15 and v16</b> Desk (design tokens, sidebar, form and list layouts, a v16 workspace with top bar and app launcher) and a custom branded login portal.</li>
+          <li><b>Water Manufacturing</b>: ERPNext manufacturing end to end, with multi-level BOMs, work orders, stock movement and product costing.</li>
+          <li><b>HRMS</b>: Saudi End-of-Service benefit calculation and automated ZKTeco BioTime fingerprint sync into employee check-ins.</li>
+          <li><b>ZATCA Phase 2</b>: Fatoora integration covering device onboarding, cryptographically signed XML invoices, QR codes, and clearance/reporting APIs.</li>
+          <li><b>Infrastructure</b>: production and staging on Docker, Frappe Cloud and AWS EC2, with Nginx/SSL, scheduled backups, upgrades and migrations.</li>
+        </ul>
+      </article>
+      <article class="job past reveal">
+        <div class="job-head"><h3>ERPNext Developer <span>· High Solve</span></h3><div class="when">Sep 2024 — Nov 2024</div></div>
+        <div class="where">Cairo, Egypt</div>
+        <ul>
+          <li>Enhanced the ERPNext <b>POS module</b> with a better UI/UX and new features.</li>
+          <li>Implemented <b>ZATCA Phase 1</b> compliance in ERPNext, including invoice validation and QR code generation.</li>
+        </ul>
+      </article>
+      <article class="job past reveal">
+        <div class="job-head"><h3>ERPNext Developer <span>· DataSoft</span></h3><div class="when">Nov 2023 — Aug 2024</div></div>
+        <div class="where">Giza, Egypt</div>
+        <ul>
+          <li>Built a complete ERPNext app that <b>teller banks</b> use to run currency exchange operations.</li>
+          <li>Designed custom purchase &amp; sales invoice workflows for currency exchange.</li>
+          <li>Integrated ERPNext with external APIs for HRMS attendance.</li>
+        </ul>
+      </article>
+      <article class="job past reveal">
+        <div class="job-head"><h3>Odoo Developer <span>· Freelance</span></h3><div class="when">Mar 2023 — Jul 2023</div></div>
+        <div class="where">Remote</div>
+        <ul>
+          <li>Customized and built Odoo modules to client requirements.</li>
+          <li>Improved the functionality and performance of existing Odoo systems.</li>
+        </ul>
+      </article>
+      <article class="job past reveal" style="padding-bottom:0">
+        <div class="job-head"><h3>System Administrator <span>· Military Service</span></h3><div class="when">Mar 2022 — Mar 2023</div></div>
+        <div class="where">Egypt</div>
+        <ul>
+          <li>Managed Windows servers, laptops and networks.</li>
+          <li>Resolved system, performance and security issues.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="head reveal">
+      <div class="eyebrow">// 02 — selected work</div>
+      <h2>Apps built &amp; deployed</h2>
+      <p class="sub">Complete ERPNext solutions, built around how each business actually works.</p>
+    </div>
+    <div class="grid">
+      <article class="card full reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M14.5 13.5a2.5 2.5 0 0 1-3.3 3.3L9 19l-1-1 2.2-2.2a2.5 2.5 0 0 1 3.3-3.3l-1.3 1.3.7.7z"/></svg></div>
+        <h3>Ijar Care · Rental &amp; Maintenance <span class="tag" style="vertical-align:3px;margin-left:6px">New · 2026</span></h3>
+        <p>A complete ERPNext app for property rental in the Saudi market. It covers properties, units and lease contracts with payment schedules and renewals. Daily scheduled jobs update lease statuses and create due rent invoices with VAT, and invoice and payment hooks keep each lease's balance in sync. Maintenance work orders track hourly SLA breaches, and technicians see only their own requests. It ships with a dashboard, number cards, charts and rent reports, Arabic print formats, and full Arabic/English support.</p>
+        <div class="tags"><span class="tag">Frappe v15</span><span class="tag">Scheduler Jobs</span><span class="tag">doc_events</span><span class="tag">Row-level Permissions</span><span class="tag">SLA</span><span class="tag">VAT</span><span class="tag">Arabic Print Formats</span><span class="tag">Dashboards</span></div>
+      </article>
+      <article class="card wide reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v4M12 14v4M16 14v4M3 21h18"/></svg></div>
+        <h3>Teller Bank Currency Exchange</h3>
+        <p>A full ERPNext app for exchange tellers: buying and selling currencies, and custom purchase and sales invoice workflows, built specifically for currency exchange operations.</p>
+        <div class="tags"><span class="tag">Frappe</span><span class="tag">Custom DocTypes</span><span class="tag">Workflows</span><span class="tag">REST API</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div>
+        <h3>ZATCA E-Invoicing</h3>
+        <p>Phase 1 QR validation and Phase 2 Fatoora integration: device onboarding, signed XML invoices, and clearance &amp; reporting APIs.</p>
+        <div class="tags"><span class="tag">ZATCA</span><span class="tag">KSA</span><span class="tag">VAT</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7c3.3 4 6 7.2 6 10.3a6 6 0 0 1-12 0c0-3.1 2.7-6.3 6-10.3z"/></svg></div>
+        <h3>Water Manufacturing</h3>
+        <p>End-to-end production workflows for a water factory, covering bills of materials, stock movement and product costing.</p>
+        <div class="tags"><span class="tag">Manufacturing</span><span class="tag">BOM</span><span class="tag">Costing</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V10l6-4v14M10 20V4l10 5v11M14 12h2M14 16h2"/></svg></div>
+        <h3>Contracting &amp; Clearance</h3>
+        <p>Manages contracting operations and customs clearance, tracking the cost of every project from start to finish.</p>
+        <div class="tags"><span class="tag">Projects</span><span class="tag">Customs</span><span class="tag">Costing</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c0 3.5-1 6.5-3 9M12 11a2 2 0 0 0-4 0c0 2-.5 4-1.5 5.5M12 11a2 2 0 1 1 4 0c0 4-1 7-2.5 9.5M5 8a8 8 0 0 1 14 0M19.5 14c-.2 1.8-.6 3.5-1.3 5"/></svg></div>
+        <h3>HRMS &amp; Biometrics</h3>
+        <p>End of Service benefit calculation, plus real-time fingerprint attendance synced from ZKTeco Biotime devices.</p>
+        <div class="tags"><span class="tag">HRMS</span><span class="tag">ZKTeco</span><span class="tag">Biotime</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l1.5-6h9L18 17M7 17v3M17 17v3M8.5 11 10 6h4l1.5 5"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></svg></div>
+        <h3>Iban Line · Car Showroom</h3>
+        <p>A custom app for car showroom management, alongside vehicle and car-repair management apps.</p>
+        <div class="tags"><span class="tag">Automotive</span><span class="tag">Sales</span><span class="tag">Custom App</span></div>
+      </article>
+      <article class="card wide reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></div>
+        <h3>Server Management &amp; Backups</h3>
+        <p>Setting up and running ERPNext v13, v14, v15 and v16 in production, on Linux servers, in Docker containers or on Frappe Cloud. I configure Nginx and SSL for secure custom domains, schedule site and file backups, handle version updates, app installs and migrations, and troubleshoot production issues to keep client systems online.</p>
+        <div class="tags"><span class="tag">Frappe Bench</span><span class="tag">Docker</span><span class="tag">Frappe Cloud</span><span class="tag">AWS EC2</span><span class="tag">Nginx</span><span class="tag">SSL</span><span class="tag">Linux</span><span class="tag">Backups</span><span class="tag">v13–v16</span></div>
+      </article>
+      <article class="card full reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/><circle cx="6" cy="6.5" r=".5"/></svg></div>
+        <h3>Desk Themes &amp; Branded Portal · v15 &amp; v16</h3>
+        <p>Company identity themes for the ERPNext Desk on both v15 and v16, built as installable Frappe apps. They include design tokens, a reworked sidebar, form and list layouts, open tabs and, on v16, a workspace layout with a top bar, app launcher and form status steps. A companion portal app replaces the standard login page with a branded one, ported from v15 to v16.</p>
+        <div class="tags"><span class="tag">Frappe v15</span><span class="tag">Frappe v16</span><span class="tag">SCSS bundles</span><span class="tag">Desk JS</span><span class="tag">Boot info</span><span class="tag">Web pages</span><span class="tag">UI/UX</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- OPEN SOURCE -->
+  <section id="opensource">
+    <div class="head reveal">
+      <div class="eyebrow">// 03 — open source</div>
+      <h2>Contributing upstream</h2>
+      <p class="sub">I fix things where everyone benefits: in ERPNext itself. I also publish my Frappe apps openly on GitHub.</p>
+    </div>
+    <div class="oss">
+      <div class="pr reveal">
+        <div class="pr-top">
+          <span class="merged"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0zm0 2.12a2.25 2.25 0 1 0-1.5 0v5.26a2.25 2.25 0 1 0 1.5 0V8.9A3.73 3.73 0 0 0 8.25 10h1.38a2.25 2.25 0 1 0 0-1.5H8.25A2.25 2.25 0 0 1 6 6.25v-.88zM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zm7.5-3.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5z"/></svg>Shipped in v15 hotfix</span>
+          frappe/erpnext #43300
+        </div>
+        <h3>fix(pos): do not validate customer in POS when submitting an order</h3>
+        <p class="sub" style="font-size:15px">A fix to ERPNext's Point of Sale flow, accepted into the official v15 hotfix branch and used by ERPNext deployments worldwide.</p>
+        <a class="more" href="https://github.com/frappe/erpnext/pull/43300" target="_blank" rel="noopener">View pull request →</a>
+      </div>
+      <div class="pr reveal">
+        <div class="pr-top mono">github.com/msabour11</div>
+        <h3>70+ public repositories, 40+ of them Frappe / ERPNext apps</h3>
+        <p class="sub" style="font-size:15px">Real-estate management, retention invoicing, VAT &amp; KSA reports, commission flows, attendance rules, designation charts, Arabic translations and more.</p>
+        <a class="more" href="https://github.com/msabour11?tab=repositories" target="_blank" rel="noopener">Browse all repositories →</a>
+      </div>
+    </div>
+
+    <div class="repos" style="margin-top:18px" id="repos"></div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="head reveal">
+      <div class="eyebrow">// 04 — toolkit</div>
+      <h2>Skills &amp; stack</h2>
+    </div>
+    <div class="skills">
+      <div class="sk reveal" style="grid-column:1/-1"><h4>Frappe Framework</h4><div class="chips"><span class="chip">Custom apps</span><span class="chip">DocType modelling</span><span class="chip">hooks &amp; doc_events</span><span class="chip">Whitelisted APIs</span><span class="chip">Scheduler &amp; background jobs</span><span class="chip">Workflows &amp; permissions</span><span class="chip">Script / Query reports</span><span class="chip">Jinja print formats</span><span class="chip">Patches &amp; fixtures</span><span class="chip">Desk theming</span><span class="chip">Web &amp; portal pages</span></div></div>
+      <div class="sk reveal"><h4>ERP &amp; Frameworks</h4><div class="chips"><span class="chip">ERPNext v13–v16</span><span class="chip">Frappe</span><span class="chip">Frappe HRMS</span><span class="chip">Odoo</span><span class="chip">Django</span></div></div>
+      <div class="sk reveal"><h4>Languages</h4><div class="chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">Jinja</span><span class="chip">OOP</span><span class="chip">Clean Code</span></div></div>
+      <div class="sk reveal"><h4>Integrations</h4><div class="chips"><span class="chip">REST APIs</span><span class="chip">Webhooks</span><span class="chip">ZATCA Phase 1 &amp; 2</span><span class="chip">E-Invoicing</span><span class="chip">ZKTeco BioTime</span></div></div>
+      <div class="sk reveal"><h4>Server &amp; DevOps</h4><div class="chips"><span class="chip">Frappe Bench</span><span class="chip">Multi-version benches</span><span class="chip">Docker</span><span class="chip">Frappe Cloud</span><span class="chip">AWS EC2</span><span class="chip">Nginx</span><span class="chip">Supervisor &amp; Redis</span><span class="chip">SSL / Let’s Encrypt</span><span class="chip">Linux</span><span class="chip">Git</span><span class="chip">Site &amp; file backups</span><span class="chip">Updates &amp; migrations</span><span class="chip">Troubleshooting</span></div></div>
+      <div class="sk reveal"><h4>Data</h4><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MariaDB</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Excel</span></div></div>
+      <div class="sk reveal"><h4>Domains</h4><div class="chips"><span class="chip">Manufacturing</span><span class="chip">Contracting</span><span class="chip">HR &amp; Payroll</span><span class="chip">Currency Exchange</span><span class="chip">Automotive</span><span class="chip">Rental &amp; Real Estate</span><span class="chip">POS</span><span class="chip">KSA VAT &amp; e-Invoicing</span></div></div>
+      <div class="sk reveal" style="grid-column:1/-1"><h4>AI-Assisted Development</h4><div class="chips"><span class="chip">Claude Code</span><span class="chip">OpenAI Codex</span><span class="chip">Agent skills for Frappe</span><span class="chip">Project context (CLAUDE.md / AGENTS.md)</span><span class="chip">AI code review</span><span class="chip">Refactoring &amp; debugging</span></div></div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="head reveal">
+      <div class="eyebrow">// 05 — education</div>
+      <h2>Education &amp; certifications</h2>
+    </div>
+    <div class="edu">
+      <div class="ed reveal"><div><b>B.Sc. Information Systems</b><span>Assiut University</span></div><div class="yr">2021</div></div>
+      <div class="ed reveal"><div><b>Full Stack Web Development (Python)</b><span>Information Technology Institute (ITI)</span></div><div class="yr">2023</div></div>
+      <div class="ed reveal"><div><b>Data Analyst Nanodegree</b><span>Udacity</span></div><div class="yr">2021</div></div>
+      <div class="ed reveal"><div><b>Ubuntu Linux Essentials</b><span>MaharaTech</span></div><div class="yr">2023</div></div>
+      <div class="ed reveal"><div><b>Programming for Everybody (Python)</b><span>Coursera</span></div><div class="yr">—</div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact reveal" id="contact">
+    <div class="eyebrow">// 06 — contact</div>
+    <h2>Have an ERPNext project in mind?</h2>
+    <p class="sub">Whether it's a custom app, a ZATCA integration or rescuing an existing deployment, I'd like to hear about it.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:mohamedabdo2611@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 6-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+        mohamedabdo2611@gmail.com
+      </a>
+      <a class="btn" href="https://wa.me/201115674112" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>
+        +20 111 567 4112
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/mohamed-abdelsabour/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/msabour11" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <footer>
+    <span>© <span id="yr"></span> Mohamed Sabour</span>
+    <span class="mono">built with care · no framework required</span>
+  </footer>
+</main>
+
+<script>
+// theme toggle
+(function(){
+  const root=document.documentElement;
+  try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t;}catch(e){}
+  document.getElementById('theme').onclick=()=>{
+    const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme=dark?'light':'dark';
+    try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}
+  };
+})();
+
+// mobile menu
+const links=document.getElementById('links');
+document.getElementById('menu').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+// nav border on scroll
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>8),{passive:true});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// featured repos
+const repos=[
+  ['Teller-ERP-Project','Teller ERPNext project for currency exchange','JavaScript'],
+  ['ZK_api','ZK fingerprint device integration with ERPNext','Python'],
+  ['realestate','Real-estate management for ERPNext','Python'],
+  ['invoicing_retention','Retention invoicing for contracting','Python'],
+  ['car_repair_management','Car repair management','Python'],
+  ['vehicle','ERPNext vehicle app','Python'],
+  ['Designation_Chart-','Custom designation hierarchy chart for HRMS','Python'],
+  ['ksa_report','KSA reporting for ERPNext','Python'],
+  ['iban_portal','Branded login portal for Frappe v15 & v16','Python'],
+  ['subscription_invoice','Generate past invoices for subscriptions','Python'],
+  ['vat_report','VAT reporting for ERPNext','Python'],
+  ['translation','Arabic translations for unfamiliar ERP terms','Python'],
+];
+const repoIcon='<svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8z"/></svg>';
+document.getElementById('repos').innerHTML=repos.map(([n,d,l])=>
+  `<a class="repo reveal" href="https://github.com/msabour11/${n}" target="_blank" rel="noopener">
+    <div class="name">${repoIcon}${n.replace(/-$/,'')}</div>
+    <div class="desc">${d}</div>
+    <div class="lang"><i class="${l==='JavaScript'?'js':''}"></i>${l}</div>
+  </a>`).join('');
+
+// terminal typing
+const lines=[
+  ['p','$ ','k','bench --site ijar.local install-app ','o','ijar_care'],
+  ['c','  ✓ Leases, rent invoices & maintenance SLAs ready'],
+  ['p','$ ','k','bench --site erp.local install-app ','o','zatca_phase2'],
+  ['c','  ✓ ZATCA e-invoicing connected'],
+  ['p','$ ','k','bench execute ','o','hrms.sync_biotime'],
+  ['c','  ✓ 1,284 check-ins synced from ZKTeco'],
+  ['p','$ ','k','bench --site erp.local backup ','o','--with-files'],
+  ['c','  ✓ Backup saved: database + files'],
+  ['p','$ ','k','sudo bench setup lets-encrypt ','o','erp.local'],
+  ['c','  ✓ Nginx reloaded, SSL active'],
+  ['p','$ ','k','git push ','o','frappe/erpnext#43300'],
+  ['c','  ✓ Merged into v15-hotfix'],
+];
+const term=document.getElementById('term');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function render(upto){ // upto = [lineIndex, charCount]
+  let html='';
+  lines.forEach((ln,i)=>{
+    if(i>upto[0])return;
+    let budget=i<upto[0]?Infinity:upto[1];
+    for(let j=0;j<ln.length;j+=2){
+      const cls=ln[j],txt=ln[j+1],part=txt.slice(0,Math.max(0,budget));
+      budget-=txt.length;
+      if(part)html+=`<span class="${cls}">${part}</span>`;
+    }
+    html+='\n';
+  });
+  term.innerHTML=html.replace(/\n$/,'')+'<span class="caret"></span>';
+}
+if(reduce){render([lines.length-1,Infinity]);}
+else{
+  let li=0,ch=0;
+  const len=i=>lines[i].filter((_,k)=>k%2).join('').length;
+  (function tick(){
+    render([li,ch]);
+    const isOut=lines[li][0]==='c';
+    if(ch<len(li)){ch+=isOut?len(li):1;setTimeout(tick,isOut?280:38+Math.random()*40);}
+    else if(li<lines.length-1){li++;ch=0;setTimeout(tick,isOut?380:220);}
+  })();
+}
+
+// counters
+function count(el){
+  const end=+el.dataset.count;if(reduce){el.textContent=end;return;}
+  const t0=performance.now(),dur=1200;
+  (function f(t){const p=Math.min(1,(t-t0)/dur);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);})(t0);
+}
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(count);
+  io.unobserve(e.target);
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+'ms';io.observe(el)});
+
+// card spotlight
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{
+  const r=c.getBoundingClientRect();
+  c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');
+}));
+</script>
+</body>
+</html>

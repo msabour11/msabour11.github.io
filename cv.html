@@ -86,7 +86,7 @@ li b{font-weight:600}
   <dl class="skills">
     <dt>Frappe Framework</dt><dd>Custom apps, DocType &amp; data modelling, controllers &amp; <span class="mono">hooks.py</span> / doc_events, whitelisted REST APIs, background &amp; scheduled jobs, workflows &amp; role permissions, Script/Query reports, Jinja print formats, fixtures &amp; patches, overriding core doctypes, Desk theming (SCSS/JS bundles) and custom web &amp; portal pages</dd>
     <dt>ERPNext Modules</dt><dd>Accounting, Selling &amp; Buying, Stock, Manufacturing (BOM, work orders, costing), Projects, POS, Frappe HRMS &amp; Payroll</dd>
-    <dt>Integrations</dt><dd>ZATCA e-invoicing (Phase 1 QR, Phase 2 onboarding, signed UBL XML, clearance &amp; reporting), ZKTeco BioTime attendance, external REST APIs &amp; webhooks</dd>
+    <dt>Integrations</dt><dd>ZATCA e-invoicing (Phase 1 QR, Phase 2 onboarding, signed UBL XML, clearance &amp; reporting), Salla e-commerce (API v2, OAuth, webhooks), Moyasar payments, ZKTeco BioTime attendance, WhatsApp, external REST APIs &amp; webhooks</dd>
     <dt>DevOps &amp; Servers</dt><dd>Frappe Bench (multi-version), Docker, Frappe Cloud, AWS EC2, Ubuntu Linux, Nginx, SSL / Let’s Encrypt, Supervisor, Redis, MariaDB; production &amp; staging setups, backups &amp; restores, upgrades and incident troubleshooting</dd>
     <dt>AI-Assisted Dev</dt><dd>Claude Code and OpenAI Codex in daily development: writing agent skills and project context for Frappe codebases, AI-driven code review, refactoring and debugging</dd>
     <dt>Languages &amp; Tools</dt><dd>Python, JavaScript, SQL, Jinja, HTML/CSS · Git/GitHub · Django, Odoo · PostgreSQL · Pandas, NumPy</dd>
@@ -122,7 +122,7 @@ li b{font-weight:600}
   <div class="job">
     <div class="job-h"><h3>ERPNext Developer <span>· DataSoft · Giza, Egypt</span></h3><div class="when">Nov 2023 – Aug 2024</div></div>
     <ul>
-      <li>Built a complete <b>currency exchange app for bank tellers</b> on ERPNext, handling currency buying and selling end to end.</li>
+      <li>Built a complete <b>currency exchange app for bank tellers</b> on ERPNext for buying and selling currency.</li>
       <li>Designed custom purchase and sales invoice workflows tailored to currency exchange accounting.</li>
       <li>Integrated ERPNext with external attendance APIs for HRMS.</li>
     </ul>
@@ -144,10 +144,29 @@ li b{font-weight:600}
   <div class="job" style="margin-bottom:6px">
     <div class="job-h"><h3>Ijar Care <span>· Rental &amp; maintenance management for the Saudi market</span></h3><div class="when">2026 · Frappe v15</div></div>
     <ul>
-      <li>Designed and built an ERPNext app for property rental: properties, units, <b>lease contracts with payment schedules</b> and lease renewals, with owners created as customers.</li>
-      <li>Daily scheduler jobs update lease statuses and <b>auto-generate due Sales Invoices</b> with VAT; <span class="mono">doc_events</span> on Sales Invoice and Payment Entry keep each lease’s balance in sync.</li>
-      <li>Maintenance module with work orders, categories and technicians: <b>hourly SLA-breach detection</b> and row-level permissions so technicians see only their own requests.</li>
-      <li>Dashboard page, number cards, charts and rent reports, plus <b>Arabic print formats</b> for leases and work orders, with full Arabic/English support.</li>
+      <li>ERPNext app for property rental: properties, units, <b>lease contracts with payment schedules</b> and renewals; daily jobs update lease statuses and <b>auto-generate due Sales Invoices</b> with VAT, with lease balances kept in sync from invoices and payments.</li>
+      <li>Maintenance work orders with <b>hourly SLA-breach detection</b> and row-level technician permissions, plus a dashboard, rent reports and Arabic/English print formats.</li>
+    </ul>
+  </div>
+  <div class="job" style="margin-bottom:6px">
+    <div class="job-h"><h3>Salla Connector <span>· Two-way ERPNext ↔ Salla e-commerce integration</span></h3><div class="when">2026 · Frappe v16</div></div>
+    <ul>
+      <li>Direct integration with the <b>Salla Merchant API v2 and HMAC-verified webhooks</b>, no middleware: orders become Sales Orders, Sales Invoices or POS Invoices per store, with customer matching, per-status rules, payment mapping (mada, Apple Pay, STC Pay, Tabby, Tamara) and VAT/shipping/COD reconciliation.</li>
+      <li>Pushes products, prices and <b>bulk stock quantities</b> to Salla on a schedule, and updates order status on invoice/delivery submit; multi-store OAuth with safe token refresh, polling for missed webhooks, logs and retries.</li>
+    </ul>
+  </div>
+  <div class="job" style="margin-bottom:6px">
+    <div class="job-h"><h3>Matjar <span>· E-commerce platform built on Frappe &amp; ERPNext</span></h3><div class="when">2026 · Frappe v16</div></div>
+    <ul>
+      <li>Salla/Shopify-style storefront on ERPNext: catalog, cart, checkout, orders, shipping zones, and a <b>merchant dashboard in Vue 3 + frappe-ui</b>.</li>
+      <li><b>Moyasar online payments</b> (cards, Apple Pay), coupons and automatic offers, reviews and wishlists, <b>abandoned-cart recovery by email and WhatsApp</b>, and SEO (bilingual URLs, sitemap, structured data); covered by unit tests.</li>
+    </ul>
+  </div>
+  <div class="job" style="margin-bottom:6px">
+    <div class="job-h"><h3>Academy <span>· Training center management</span></h3><div class="when">2026 · Frappe v16</div></div>
+    <ul>
+      <li>Students, instructors, courses, batches, enrollment, session attendance and <b>certificates with public verification</b>.</li>
+      <li>Integrated with ERPNext accounting: a customer per student, a service item per course, <b>auto-generated enrollment invoices</b> with VAT, credit notes and refunds on withdrawal, and payment status synced from Payment and Journal Entries.</li>
     </ul>
   </div>
   <ul style="margin-bottom:6px">
@@ -157,29 +176,25 @@ li b{font-weight:600}
   <div class="two">
     <div class="item repo"><b>Teller-ERP-Project</b> <span>· currency exchange on ERPNext</span></div>
     <div class="item repo"><b>ZK_api</b> <span>· ZKTeco fingerprint integration</span></div>
-    <div class="item repo"><b>realestate</b> <span>· real-estate management</span></div>
-    <div class="item repo"><b>invoicing_retention</b> <span>· retention billing for contracting</span></div>
     <div class="item repo"><b>vat_report</b> <span>· KSA VAT reporting</span></div>
     <div class="item repo"><b>car_repair_management</b> <span>· workshop &amp; repair orders</span></div>
-    <div class="item repo"><b>subscription_invoice</b> <span>· back-dated subscription invoicing</span></div>
-    <div class="item repo"><b>Designation_Chart</b> <span>· HRMS designation hierarchy chart</span></div>
   </div>
 </section>
 
 <section class="two" style="align-items:start">
   <div>
     <h2>Education &amp; Certifications</h2>
-    <div class="item"><span class="yr">2021</span><b>B.Sc. Information Systems</b><br><span>Assiut University</span></div>
-    <div class="item"><span class="yr">2023</span><b>Full Stack Web Development (Python)</b><br><span>Information Technology Institute (ITI)</span></div>
-    <div class="item"><span class="yr">2021</span><b>Data Analyst Nanodegree</b><br><span>Udacity</span></div>
-    <div class="item"><span class="yr">2023</span><b>Ubuntu Linux Essentials</b><br><span>MaharaTech</span></div>
-    <div class="item"><b>Programming for Everybody (Python)</b><br><span>Coursera</span></div>
+    <div class="item"><span class="yr">2021</span><b>B.Sc. Information Systems</b> <span>· Assiut University</span></div>
+    <div class="item"><span class="yr">2023</span><b>Full Stack Web Dev (Python)</b> <span>· ITI</span></div>
+    <div class="item"><span class="yr">2021</span><b>Data Analyst Nanodegree</b> <span>· Udacity</span></div>
+    <div class="item"><span class="yr">2023</span><b>Ubuntu Linux Essentials</b> <span>· MaharaTech</span></div>
+    <div class="item"><b>Programming for Everybody (Python)</b> <span>· Coursera</span></div>
   </div>
   <div>
     <h2>Domains</h2>
-    <p class="item"><span>Manufacturing · Contracting &amp; Projects · Customs Clearance · HR &amp; Payroll · Currency Exchange · Automotive · Retail POS · Real Estate · KSA VAT &amp; e-Invoicing</span></p>
+    <p class="item"><span>Manufacturing · Contracting &amp; Projects · Customs Clearance · HR &amp; Payroll · Currency Exchange · Automotive · Retail POS · Real Estate · E-commerce · Education &amp; Training · KSA VAT &amp; e-Invoicing</span></p>
     <h2 style="margin-top:10px">Languages</h2>
-    <p class="item"><b>Arabic</b> <span>· Native</span><br><b>English</b> <span>· Good reading &amp; writing (technical docs, written communication)</span></p>
+    <p class="item"><b>Arabic</b> <span>· Native</span><br><b>English</b> <span>· Good reading &amp; writing</span></p>
   </div>
 </section>
 
